@@ -1,48 +1,46 @@
 ## EJERCICIOS PRIMER CICLO (1-30): 
 
-Para mostrar todos los registros de una tabla en SQL, puedes usar la sentencia _SELECT*_ seguida del _nombre de la tabla_
+### Consultas Básicas: 
+Estas consultas recuperan y presentan de manera integral todos los registros contenidos en las tablas especificadas tras la palabra **FROM** Cada sentencia **SELECT** extrae y muestra la totalidad de los datos almacenados en la tabla correspondiente.
 
-### Consultas Básicas:
 * Mostrar todos los clientes en la tabla "ClientePLSQL".
-`SELECT * FROM ClientePLSQL;`
-
-* Mostrar todos los autos en la tabla "AutoPLSQL".
+`SELECT * FROM ClientePLSQL;` 
+* Mostrar todos los autos en la tabla "AutoPLSQL". 
 `SELECT * FROM AutoPLSQL;`
-
 * Mostrar todos los alquileres en la tabla "AlquilerPLSQL".
 `SELECT * FROM AlquilerPLSQL;`
-
 * Mostrar todas las sucursales en la tabla "SucursalPLSQL".
 `SELECT * FROM SucursalPLSQL;`
-
 * Mostrar todas las reservas en la tabla "ReservaPLSQL".
 `SELECT * FROM ReservaPLSQL;`
 
-### Filtros y Ordenamiento:
-
+### Filtros y Ordenamiento: 
+A continuación, se realizan consultas de filtrado y ordenamiento para responder preguntas en específico como, por ejemplo:
 * Mostrar los clientes que se llaman "Juan".
-`SELECT *FROM ClientePLSQL WHERE NOMBRE LIKE '%Juan%';` 
-
-Su utiliza like para buescar registros que contengan la palabra Juan si se utiliza el = no lo encuentra porque no existe un nombre solo Juan
+`SELECT *FROM ClientePLSQL WHERE NOMBRE LIKE '%Juan%';`  En esta consulta SQL, utilizamos la cláusula **LIKE** para realizar un filtrado en la tabla 'ClientePLSQL'. El operador **%** en el patrón **%Juan%** es un comodín que representa cero, uno o varios caracteres. En este contexto, significa que estamos buscando registros en los que el campo **'NOMBRE'** contiene la palabra 'Juan' en cualquier posición. Esto permite encontrar clientes cuyos nombres pueden tener otros caracteres antes o después de **'Juan'**, y aún así serán incluidos en el resultado. El resultado generado fue tabla con 3 registros encontrados que contiene el nombre Juan (Juan Wilson, Juan Baker y Juan Ortiz) con la información de todas las variables de la gtabla ClientePLSQL.
 
 * Mostrar los autos de marca "Toyota".
-`SELECT * FROM AutoPLSQL WHERE MARCA = 'Toyota';`
-
+`SELECT * FROM AutoPLSQL WHERE MARCA = 'Toyota';` Esta consulta SQL está diseñada para filtrar la tabla **'AutoPLSQL'** según un criterio específico. En este caso, estamos buscando registros en los que el campo **'MARCA'** sea igual a **'Toyota'**. Sin embargo, es importante destacar que, según los resultados obtenidos, parece que la marca 'Toyota' no tiene registros dentro de la tabla **'AutoPLSQL'**.
+ 
 * Mostrar los alquileres que ocurrieron después de una fecha específica.
-`SELECT *FROM AlquilerPLSQL WHERE fecha_inicio = '27-08-23';`
+`SELECT *FROM AlquilerPLSQL WHERE fecha_inicio = '27-08-23';` En esta consulta SQL, estamos filtrando la tabla **'AlquilerPLSQL'** en función de una fecha específica, en este caso, se busca la fecha **'27-08-23'**. Como resultado de esta consulta, se obtiene una tabla que contiene dos registros que indican que en la fecha mencionada se realizaron alquileres de dos autos. 
 
 * Mostrar las sucursales ubicadas en "Madrid".
-`SELECT * FROM SucursalPLSQL WHERE PAIS= 'Madrid';`
+`SELECT * FROM SucursalPLSQL WHERE PAIS= 'Madrid';`  Esta consulta SQL se encarga de filtrar la tabla **'SucursalPLSQL'** en base a un país específico, que en este caso es **'Madrid'**. Sin embargo, los resultados de la consulta indican que no existe ninguna sucursal ubicada en el país de **Madrid**. 
 
 * Mostrar las reservas realizadas por un cliente específico.
-`SELECT * FROM ReservaPLSQL WHERE ID_CLIENTE ='780'`
+`SELECT * FROM ReservaPLSQL WHERE ID_CLIENTE ='780'` Esta consulta SQL tiene como objetivo filtrar la tabla **'ReservaPLSQL'** en función de un valor específico en la columna **'ID_CLIENTE'**, que en este caso es **'780'**. Los resultados de la consulta muestran una tabla que contiene todas las reservas realizadas por el cliente con el ID 780.
 
 ### Join y Relaciones:
 
 * Mostrar los alquileres con los nombres de los clientes y las marcas de los autos.
 `SELECT A.*, C.NOMBRE AS NOMBRE_CLIENTE, AU.MARCA FROM AlquilerPLSQL A
 JOIN ClientePLSQL C ON A.ID_CLIENTE = C.ID_CLIENTE
-JOIN AutoPLSQL AU ON A.ID_AUTO = AU. ID_AUTO;`
+JOIN AutoPLSQL AU ON A.ID_AUTO = AU. ID_AUTO;` 
+
+Esta consulta SQL combina información de tres tablas: _"AlquilerPLSQL" (A), "ClientePLSQL" (C), y "AutoPLSQL" (AU)_. **SELECT A.*, C.NOMBRE AS NOMBRE_CLIENTE, AU.MARCA FROM AlquilerPLSQL A** seleccionamos todas las columnas de la tabla _AlquilerPLSQL_ adicional la columna NOMBRES de la tabla _ClientePLSQL _(con un alias) y la variable MARCA de la tabla _AutoPLSQL_. Se realiza un **JOIN** entre la tabla 'AlquilerPLSQL' y la tabla 'ClientePLSQL'. La unión se realiza en el campo "ID_CLIENTE", lo que permite combinar la información de los alquileres con la información de los clientes. Adicional se realiza un **JOIN** entre la tabla _AlquilerPLSQL_y la tabla _AutoPLSQL_, esta vez utilizando el campo "ID_AUTO". Esto combina la información de alquileres con la información de los autos. El resultado obtenido fue una tabla con con (ID_ALQUILER, ID_CLIENTE, ID_AUTO, FECHA_INICIO, FECHA_FIN, ID_RESERVA, NOMBRE_CLIENTE Y MARCA)
+
+En esta consulta realizamos primero una selección donde tomamos todas las variables **(A.*)** de la tabla AlquilerPLSQL, le agregamos a la tabla las columnas **(C.NOMBRE)** NOMBRE de la tabla ClientePLSQL 
 
 * Mostrar los clientes que han realizado reservas en una sucursal específica.
 `SELECT C.*, S.PAIS AS SUCURSAL_PAIS, R.ID_RESERVA FROM ClientePLSQL C
