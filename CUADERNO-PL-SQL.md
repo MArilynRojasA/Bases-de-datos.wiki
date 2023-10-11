@@ -40,8 +40,6 @@ JOIN AutoPLSQL AU ON A.ID_AUTO = AU. ID_AUTO;`
 
 Esta consulta SQL combina información de tres tablas: _"AlquilerPLSQL" (A), "ClientePLSQL" (C), y "AutoPLSQL" (AU)_. **SELECT A.*, C.NOMBRE AS NOMBRE_CLIENTE, AU.MARCA FROM AlquilerPLSQL A** seleccionamos todas las columnas de la tabla _AlquilerPLSQL_ adicional la columna NOMBRES de la tabla _ClientePLSQL _(con un alias) y la variable MARCA de la tabla _AutoPLSQL_. Se realiza un **JOIN** entre la tabla 'AlquilerPLSQL' y la tabla 'ClientePLSQL'. La unión se realiza en el campo "ID_CLIENTE", lo que permite combinar la información de los alquileres con la información de los clientes. Adicional se realiza un **JOIN** entre la tabla _AlquilerPLSQL_y la tabla _AutoPLSQL_, esta vez utilizando el campo "ID_AUTO". Esto combina la información de alquileres con la información de los autos. El resultado obtenido fue una tabla con con (ID_ALQUILER, ID_CLIENTE, ID_AUTO, FECHA_INICIO, FECHA_FIN, ID_RESERVA, NOMBRE_CLIENTE Y MARCA)
 
-En esta consulta realizamos primero una selección donde tomamos todas las variables **(A.*)** de la tabla AlquilerPLSQL, le agregamos a la tabla las columnas **(C.NOMBRE)** NOMBRE de la tabla ClientePLSQL 
-
 * Mostrar los clientes que han realizado reservas en una sucursal específica.
 `SELECT C.*, S.PAIS AS SUCURSAL_PAIS, R.ID_RESERVA FROM ClientePLSQL C
 JOIN ReservaPLSQL R ON C.ID_CLIENTE = R.ID_CLIENTE
