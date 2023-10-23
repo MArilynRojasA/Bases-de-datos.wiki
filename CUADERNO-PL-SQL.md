@@ -1,6 +1,6 @@
-**## EJERCICIOS PRIMER CICLO (1-30): **
+# **EJERCICIOS PRIMER CICLO (1-30): **
 
-**### Consultas Básicas: **
+### **Consultas Básicas: **
 Estas consultas recuperan y presentan de manera integral todos los registros contenidos en las tablas especificadas tras la palabra **FROM** Cada sentencia **SELECT** extrae y muestra la totalidad de los datos almacenados en la tabla correspondiente.
 
 * 1. Mostrar todos los clientes en la tabla "ClientePLSQL".
@@ -14,7 +14,7 @@ Estas consultas recuperan y presentan de manera integral todos los registros con
 * 5. Mostrar todas las reservas en la tabla "ReservaPLSQL".
 `SELECT * FROM ReservaPLSQL;`
 
-**### Filtros y Ordenamiento: **
+### **Filtros y Ordenamiento: **
 A continuación, se realizan consultas de filtrado y ordenamiento para responder preguntas en específico como, por ejemplo:
 * 6. Mostrar los clientes que se llaman "Juan".
 `SELECT *FROM ClientePLSQL WHERE NOMBRE LIKE '%Juan%';` En esta consulta SQL, utilizamos la cláusula **LIKE** para realizar un filtrado en la tabla 'ClientePLSQL'. El operador **%** en el patrón **%Juan%** es un comodín que representa cero, uno o varios caracteres. En este contexto, significa que estamos buscando registros en los que el campo **'NOMBRE'** contiene la palabra 'Juan' en cualquier posición. Esto permite encontrar clientes cuyos nombres pueden tener otros caracteres antes o después de **'Juan'**, y aún así serán incluidos en el resultado. El resultado generado fue tabla con 3 registros encontrados que contiene el nombre Juan (Juan Wilson, Juan Baker y Juan Ortiz) con la información de todas las variables de la gtabla ClientePLSQL.
@@ -31,7 +31,7 @@ A continuación, se realizan consultas de filtrado y ordenamiento para responder
 * 10. Mostrar las reservas realizadas por un cliente específico.
 `SELECT * FROM ReservaPLSQL WHERE ID_CLIENTE ='780'` Esta consulta SQL tiene como objetivo filtrar la tabla **'ReservaPLSQL'** en función de un valor específico en la columna **'ID_CLIENTE'**, que en este caso es **'780'**. Los resultados de la consulta muestran una tabla que contiene todas las reservas realizadas por el cliente con el ID 780.
 
-**### Join y Relaciones:**
+### **Join y Relaciones:**
 * 11. Mostrar los alquileres con los nombres de los clientes y las marcas de los autos.
 `SELECT A.*, C.NOMBRE AS NOMBRE_CLIENTE, AU.MARCA FROM AlquilerPLSQL A
 JOIN ClientePLSQL C ON A.ID_CLIENTE = C.ID_CLIENTE
@@ -68,7 +68,7 @@ WHERE R.ID_RESERVA IS NULL;`
 
 La consulta SQL realiza una operación **LEFT JOIN** para seleccionar todos los registros de la tabla **"ClientePLSQL"** (alias "C") donde no existe una correspondencia en la tabla **"ReservaPLSQL"** (a través de la columna "ID_CLIENTE") utilizando la condición de que **"ID_RESERVA"** sea nulo en la tabla **"ReservaPLSQL"**.
 
-**### Agregación y Agrupamiento:**
+### **Agregación y Agrupamiento:**
 * 16. Contar cuántos autos hay de cada marca en la tabla "Auto".
 `SELECT MARCA, COUNT(*)AS CANTIDAD FROM AutoPLSQL
 GROUP BY MARCA;`
@@ -109,7 +109,7 @@ FETCH FIRST 1 ROW ONLY;`
 
 Esta consulta calcula el promedio de los valores en la columna "AÑO" de la tabla **"AutoPLSQL** y muestra el resultado en una columna llamada **"PROM_AÑO"**. El resultado será el promedio de los valores en la columna **"AÑO"** de todos los registros en la tabla **"AutoPLSQL"**.
 
-**### Subconsultas:**
+### **Subconsultas:**
 * 21. Mostrar los clientes que han realizado al menos una reserva.
 `SELECT DISTINCT C.* FROM ClientePLSQL C
 INNER JOIN ReservaPLSQL R ON C.ID_CLIENTE = R.ID_CLIENTE;`
@@ -158,7 +158,7 @@ JOIN AlquilerPLSQL A ON A.ID_AUTO = AU.ID_AUTO
 JOIN ReservaPLSQL R ON R.ID_RESERVA = A.ID_RESERVA
 JOIN SucursalPLSQL S ON S.ID_SUCURSAL = R.ID_SUCURSAL;`
 
-**### Actualizaciones y Eliminaciones:**
+### **Actualizaciones y Eliminaciones:**
 * 26. Actualizar la dirección de un cliente específico.
 * 27. Eliminar un auto de la tabla "Auto".
 * 28. Marcar una reserva como completada actualizando la fecha de fin.
