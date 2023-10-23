@@ -1,6 +1,6 @@
-# **EJERCICIOS PRIMER CICLO (1-30): **
+# **EJERCICIOS PRIMER CICLO (1-30):**
 
-### **Consultas Básicas: **
+### **Consultas Básicas:**
 Estas consultas recuperan y presentan de manera integral todos los registros contenidos en las tablas especificadas tras la palabra **FROM** Cada sentencia **SELECT** extrae y muestra la totalidad de los datos almacenados en la tabla correspondiente.
 
 * 1. Mostrar todos los clientes en la tabla "ClientePLSQL".
@@ -14,7 +14,7 @@ Estas consultas recuperan y presentan de manera integral todos los registros con
 * 5. Mostrar todas las reservas en la tabla "ReservaPLSQL".
 `SELECT * FROM ReservaPLSQL;`
 
-### **Filtros y Ordenamiento: **
+### **Filtros y Ordenamiento:**
 A continuación, se realizan consultas de filtrado y ordenamiento para responder preguntas en específico como, por ejemplo:
 * 6. Mostrar los clientes que se llaman "Juan".
 `SELECT *FROM ClientePLSQL WHERE NOMBRE LIKE '%Juan%';` En esta consulta SQL, utilizamos la cláusula **LIKE** para realizar un filtrado en la tabla 'ClientePLSQL'. El operador **%** en el patrón **%Juan%** es un comodín que representa cero, uno o varios caracteres. En este contexto, significa que estamos buscando registros en los que el campo **'NOMBRE'** contiene la palabra 'Juan' en cualquier posición. Esto permite encontrar clientes cuyos nombres pueden tener otros caracteres antes o después de **'Juan'**, y aún así serán incluidos en el resultado. El resultado generado fue tabla con 3 registros encontrados que contiene el nombre Juan (Juan Wilson, Juan Baker y Juan Ortiz) con la información de todas las variables de la gtabla ClientePLSQL.
