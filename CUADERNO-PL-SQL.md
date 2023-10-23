@@ -26,7 +26,7 @@ A continuación, se realizan consultas de filtrado y ordenamiento para responder
 `SELECT *FROM AlquilerPLSQL WHERE fecha_inicio > '27-08-23';` En esta consulta SQL se busca seleccionar todos los registros de la tabla **"AlquilerPLSQL"** donde la columna **"FECHA_INICIO"** es posterior al **27 de agosto de 2023**. 
 
 * Mostrar las sucursales ubicadas en "Madrid".
-`SELECT * FROM SucursalPLSQL WHERE PAIS= 'Madrid';`  Esta consulta SQL se encarga de filtrar la tabla **'SucursalPLSQL'** en base a un país específico, que en este caso es **'Madrid'**. Sin embargo, los resultados de la consulta indican que no existe ninguna sucursal ubicada en el país de **Madrid**. 
+`SELECT * FROM SucursalPLSQL WHERE PAIS= 'Madrid';`  Esta consulta SQL se encarga de filtrar la tabla **'SucursalPLSQL'** en base a un país específico, que en este caso es Ciudad **'Madrid'**. Sin embargo, los resultados de la consulta indican que no existe ninguna sucursal ubicada en el país de **Madrid**. 
 
 * Mostrar las reservas realizadas por un cliente específico.
 `SELECT * FROM ReservaPLSQL WHERE ID_CLIENTE ='780'` Esta consulta SQL tiene como objetivo filtrar la tabla **'ReservaPLSQL'** en función de un valor específico en la columna **'ID_CLIENTE'**, que en este caso es **'780'**. Los resultados de la consulta muestran una tabla que contiene todas las reservas realizadas por el cliente con el ID 780.
@@ -46,15 +46,21 @@ JOIN ReservaPLSQL R ON C.ID_CLIENTE = R.ID_CLIENTE
 JOIN SucursalPLSQL S ON R.ID_SUCURSAL = S.ID_SUCURSAL
 WHERE S.PAIS ='Macao';`
 
+Esta consulta seleccionará todos los campos de la tabla **'ClientePLSQL'** para los clientes que han realizado reservas en sucursales ubicadas en **'Macao'**. También incluirá el campo **'ID_RESERVA'** de la tabla **'ReservaPLSQL'** y el campo **'PAIS'** de la tabla **'SucursalPLSQL'** con el alias **'SUCURSAL_PAIS'** para las sucursales en **'Macao'**.
+
 * Mostrar los autos que han sido alquilados junto con los nombres de los clientes.
 `SELECT A.*,C.NOMBRE AS NOMBRE_CLIENTE FROM AlquilerPLSQL A
 JOIN AutoPLSQL AU ON A.ID_AUTO = AU.ID_AUTO
 JOIN ClientePLSQL C ON A.ID_CLIENTE = C.ID_CLIENTE;`
 
+esta consulta seleccionará todos los campos de la tabla **"AlquilerPLSQL"** y, para cada alquiler, incluirá el nombre del cliente (campo "NOMBRE") de la tabla **"ClientePLSQL"** con el alias **"NOMBRE_CLIENTE"** y los detalles del automóvil alquilado de la tabla **"AutoPLSQL"***.
+
 * Mostrar los detalles de las reservas con los nombres de los clientes y las ciudades de las sucursales.
 `SELECT R.*, C.NOMBRE AS NOMBRE_CLIENTE, S.CIUDAD FROM ReservaPLSQL R
 JOIN ClientePLSQL C ON R.ID_CLIENTE = C.ID_CLIENTE
 JOIN SucursalPLSQL S ON R.ID_SUCURSAL = S.ID_SUCURSAL;`
+
+esta consulta seleccionará todos los campos de la tabla **"ReservaPLSQL"** y, para cada reserva, incluirá el nombre del cliente (campo "NOMBRE_CLIENTE") de la tabla **"ClientePLSQL"** y la ciudad de la sucursal (campo "CIUDAD") de la tabla "**SucursalPLSQL"**. 
 
 * Mostrar los clientes que no han realizado ninguna reserva.
 `SELECT C.* FROM ClientePLSQL C
