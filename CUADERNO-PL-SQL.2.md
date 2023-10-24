@@ -80,4 +80,5 @@ Esta consulta utiliza la función EXTRACT para extraer el día del mes a partir 
 
 65. SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1; 
 66. SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1; 
-67. SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%' AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';
+67. SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%' AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; 
+68. SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';
