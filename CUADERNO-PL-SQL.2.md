@@ -1,7 +1,7 @@
 # **EJERCICIOS SEGUNDO CICLO (31-80):**
 
-1. `**SELECT * FROM ClientePLSQL;**`
-SELECT * FROM AutoPLSQL; 
+31. `**SELECT * FROM ClientePLSQL;**`
+32. **`SELECT * FROM AutoPLSQL;`** 
 SELECT * FROM AlquilerPLSQL; 
 SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente; 
 SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto; 
