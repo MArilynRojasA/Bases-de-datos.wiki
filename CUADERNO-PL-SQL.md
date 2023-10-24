@@ -4,7 +4,7 @@
 Estas consultas recuperan y presentan de manera integral todos los registros contenidos en las tablas especificadas tras la palabra **FROM** Cada sentencia **SELECT** extrae y muestra la totalidad de los datos almacenados en la tabla correspondiente.
 
 1. * Mostrar todos los clientes en la tabla "ClientePLSQL".
-**`SELECT * FROM ClientePLSQL;` **
+**`SELECT * FROM ClientePLSQL;`**
 2. * Mostrar todos los autos en la tabla "AutoPLSQL". 
 **`SELECT * FROM AutoPLSQL;`**
 3. * Mostrar todos los alquileres en la tabla "AlquilerPLSQL".
