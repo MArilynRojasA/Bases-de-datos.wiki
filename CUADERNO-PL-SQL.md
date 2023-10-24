@@ -17,19 +17,29 @@ Estas consultas recuperan y presentan de manera integral todos los registros con
 ### **Filtros y Ordenamiento:**
 A continuación, se realizan consultas de filtrado y ordenamiento para responder preguntas en específico como, por ejemplo:
 * 6. Mostrar los clientes que se llaman "Juan".
-`SELECT *FROM ClientePLSQL WHERE NOMBRE LIKE '%Juan%';` En esta consulta SQL, utilizamos la cláusula **LIKE** para realizar un filtrado en la tabla 'ClientePLSQL'. El operador **%** en el patrón **%Juan%** es un comodín que representa cero, uno o varios caracteres. En este contexto, significa que estamos buscando registros en los que el campo **'NOMBRE'** contiene la palabra 'Juan' en cualquier posición. Esto permite encontrar clientes cuyos nombres pueden tener otros caracteres antes o después de **'Juan'**, y aún así serán incluidos en el resultado. El resultado generado fue tabla con 3 registros encontrados que contiene el nombre Juan (Juan Wilson, Juan Baker y Juan Ortiz) con la información de todas las variables de la gtabla ClientePLSQL.
+`SELECT *FROM ClientePLSQL WHERE NOMBRE LIKE '%Juan%';` 
+
+En esta consulta SQL, utilizamos la cláusula **LIKE** para realizar un filtrado en la tabla 'ClientePLSQL'. El operador **%** en el patrón **%Juan%** es un comodín que representa cero, uno o varios caracteres. En este contexto, significa que estamos buscando registros en los que el campo **'NOMBRE'** contiene la palabra 'Juan' en cualquier posición. Esto permite encontrar clientes cuyos nombres pueden tener otros caracteres antes o después de **'Juan'**, y aún así serán incluidos en el resultado. El resultado generado fue tabla con 3 registros encontrados que contiene el nombre Juan (Juan Wilson, Juan Baker y Juan Ortiz) con la información de todas las variables de la gtabla ClientePLSQL.
 
 * 7. Mostrar los autos de marca "Toyota".
-`SELECT * FROM AutoPLSQL WHERE MARCA = 'Toyota';` Esta consulta SQL está diseñada para filtrar la tabla **'AutoPLSQL'** según un criterio específico. En este caso, estamos buscando registros en los que el campo **'MARCA'** sea igual a **'Toyota'**. Sin embargo, es importante destacar que, según los resultados obtenidos, parece que la marca 'Toyota' no tiene registros dentro de la tabla **'AutoPLSQL'**.
+`SELECT * FROM AutoPLSQL WHERE MARCA = 'Toyota';` 
+
+Esta consulta SQL está diseñada para filtrar la tabla **'AutoPLSQL'** según un criterio específico. En este caso, estamos buscando registros en los que el campo **'MARCA'** sea igual a **'Toyota'**. Sin embargo, es importante destacar que, según los resultados obtenidos, parece que la marca 'Toyota' no tiene registros dentro de la tabla **'AutoPLSQL'**.
  
 * 8. Mostrar los alquileres que ocurrieron después de una fecha específica.
-`SELECT *FROM AlquilerPLSQL WHERE fecha_inicio > '27-08-23';` En esta consulta SQL se busca seleccionar todos los registros de la tabla **"AlquilerPLSQL"** donde la columna **"FECHA_INICIO"** es posterior al **27 de agosto de 2023**. 
+`SELECT *FROM AlquilerPLSQL WHERE fecha_inicio > '27-08-23';` 
+
+En esta consulta SQL se busca seleccionar todos los registros de la tabla **"AlquilerPLSQL"** donde la columna **"FECHA_INICIO"** es posterior al **27 de agosto de 2023**. 
 
 * 9. Mostrar las sucursales ubicadas en "Madrid".
-`SELECT * FROM SucursalPLSQL WHERE PAIS= 'Madrid';`  Esta consulta SQL se encarga de filtrar la tabla **'SucursalPLSQL'** en base a un país específico, que en este caso es Ciudad **'Madrid'**. Sin embargo, los resultados de la consulta indican que no existe ninguna sucursal ubicada en el país de **Madrid**. 
+`SELECT * FROM SucursalPLSQL WHERE PAIS= 'Madrid';`  
+
+Esta consulta SQL se encarga de filtrar la tabla **'SucursalPLSQL'** en base a un país específico, que en este caso es Ciudad **'Madrid'**. Sin embargo, los resultados de la consulta indican que no existe ninguna sucursal ubicada en el país de **Madrid**. 
 
 * 10. Mostrar las reservas realizadas por un cliente específico.
-`SELECT * FROM ReservaPLSQL WHERE ID_CLIENTE ='780'` Esta consulta SQL tiene como objetivo filtrar la tabla **'ReservaPLSQL'** en función de un valor específico en la columna **'ID_CLIENTE'**, que en este caso es **'780'**. Los resultados de la consulta muestran una tabla que contiene todas las reservas realizadas por el cliente con el ID 780.
+`SELECT * FROM ReservaPLSQL WHERE ID_CLIENTE ='780'` 
+
+Esta consulta SQL tiene como objetivo filtrar la tabla **'ReservaPLSQL'** en función de un valor específico en la columna **'ID_CLIENTE'**, que en este caso es **'780'**. Los resultados de la consulta muestran una tabla que contiene todas las reservas realizadas por el cliente con el ID 780.
 
 ### **Join y Relaciones:**
 * 11. Mostrar los alquileres con los nombres de los clientes y las marcas de los autos.
@@ -86,7 +96,7 @@ JOIN SUCURSALPLSQL ON ReservaPLSQL.ID_SUCURSAL = SUCURSALPLSQL.ID_SUCURSAL
 GROUP BY SUCURSALPLSQL.NOMBRE
 ORDER BY TOTAL_DE_RESERVAS DESC;`
 
-esta consulta mostrará el nombre de la sucursal y el total de reservas realizadas en cada una, con las sucursales con más reservas en la parte superior debido a la ordenación descendente.
+Esta consulta mostrará el nombre de la sucursal y el total de reservas realizadas en cada una, con las sucursales con más reservas en la parte superior debido a la ordenación descendente.
 
 * 19. Encontrar el cliente que ha realizado la mayor cantidad de alquileres.
 `SELECT ID_CLIENTE, COUNT(*) AS CANTIDAD_DE_ALQUILER FROM AlquilerPLSQL
@@ -96,8 +106,7 @@ FETCH FIRST 1 ROW ONLY;`
 
 Esta consulta proporciona la cantidad de alquileres realizados por cada cliente en la tabla **"AlquilerPLSQL"**, agrupará los resultados por **"ID_CLIENTE"** y luego ordenará los resultados en orden descendente según la cantidad de alquileres. La cláusula **"FETCH FIRST 1 ROW ONLY"** se utiliza para limitar los resultados a la primera fila, que corresponderá al cliente que ha realizado la mayor cantidad de alquileres.
 
-Otra forma de realizarlo agregando el nombre del cliente: 
-
+--Otra forma de realizarlo agregando el nombre del cliente: 
 `SELECT C.ID_CLIENTE, C.NOMBRE AS NOMBRE_CLIENTE, COUNT(A.ID_CLIENTE) AS CANTIDAD_DE_ALQUILERES FROM ClientePLSQL C
 JOIN AlquilerPLSQL A ON C.ID_CLIENTE = A.ID_CLIENTE
 GROUP BY C.ID_CLIENTE, C.NOMBRE
@@ -141,8 +150,7 @@ WHERE ID_CLIENTE IN (
     SELECT ID_CLIENTE
     FROM AlquilerPLSQL
     GROUP BY ID_CLIENTE, ID_AUTO
-    HAVING COUNT(*) > 1
-);`
+    HAVING COUNT(*) > 1);`
 
 * 24. Mostrar los clientes que han realizado alquileres en la misma ciudad en la que viven.
 `SELECT DISTINCT C.* FROM ClientePLSQL C
@@ -157,6 +165,7 @@ WHERE S.CIUDAD = R.CIUDAD;`
 JOIN AlquilerPLSQL A ON A.ID_AUTO = AU.ID_AUTO
 JOIN ReservaPLSQL R ON R.ID_RESERVA = A.ID_RESERVA
 JOIN SucursalPLSQL S ON S.ID_SUCURSAL = R.ID_SUCURSAL;`
+--PREGUNTAR AL PROFE 
 
 ### **Actualizaciones y Eliminaciones:**
 * 26. Actualizar la dirección de un cliente específico.
@@ -168,6 +177,7 @@ El comando UPDATE actualiza la dirección de un cliente específico en la base d
 
 * 27. Eliminar un auto de la tabla "Auto".
 `DELETE FROM AutoPLSQL WHERE ID_AUTO='10';`
+
 La consulta elimina el registro de la tabla "AutoPLSQL" en el que la columna "ID_AUTO" sea igual a '10'. Esta es una forma adecuada de eliminar un registro específico de la tabla.
 
 * 28. Marcar una reserva como completada actualizando la fecha de fin.
