@@ -28,17 +28,17 @@ En esta consulta SQL, utilizamos la cláusula **LIKE** para realizar un filtrado
 Esta consulta SQL está diseñada para filtrar la tabla **'AutoPLSQL'** según un criterio específico. En este caso, estamos buscando registros en los que el campo **'MARCA'** sea igual a **'Toyota'**. Sin embargo, es importante destacar que, según los resultados obtenidos, parece que la marca 'Toyota' no tiene registros dentro de la tabla **'AutoPLSQL'**.
  
 8. * Mostrar los alquileres que ocurrieron después de una fecha específica.
-**`SELECT *FROM AlquilerPLSQL WHERE fecha_inicio > '27-08-23';` **
+**`SELECT *FROM AlquilerPLSQL WHERE fecha_inicio > '27-08-23';`**
 
 En esta consulta SQL se busca seleccionar todos los registros de la tabla **"AlquilerPLSQL"** donde la columna **"FECHA_INICIO"** es posterior al **27 de agosto de 2023**. 
 
 9. * Mostrar las sucursales ubicadas en "Madrid".
-**`SELECT * FROM SucursalPLSQL WHERE PAIS= 'Madrid';` ** 
+**`SELECT * FROM SucursalPLSQL WHERE PAIS= 'Madrid';`** 
 
 Esta consulta SQL se encarga de filtrar la tabla **'SucursalPLSQL'** en base a un país específico, que en este caso es Ciudad **'Madrid'**. Sin embargo, los resultados de la consulta indican que no existe ninguna sucursal ubicada en el país de **Madrid**. 
 
 10. * Mostrar las reservas realizadas por un cliente específico.
-**`SELECT * FROM ReservaPLSQL WHERE ID_CLIENTE ='780'` **
+**`SELECT * FROM ReservaPLSQL WHERE ID_CLIENTE ='780'`**
 
 Esta consulta SQL tiene como objetivo filtrar la tabla **'ReservaPLSQL'** en función de un valor específico en la columna **'ID_CLIENTE'**, que en este caso es **'780'**. Los resultados de la consulta muestran una tabla que contiene todas las reservas realizadas por el cliente con el ID 780.
 
@@ -46,7 +46,7 @@ Esta consulta SQL tiene como objetivo filtrar la tabla **'ReservaPLSQL'** en fun
 11. * Mostrar los alquileres con los nombres de los clientes y las marcas de los autos.
 **`SELECT A.*, C.NOMBRE AS NOMBRE_CLIENTE, AU.MARCA FROM AlquilerPLSQL A**
 **JOIN ClientePLSQL C ON A.ID_CLIENTE = C.ID_CLIENTE**
-**JOIN AutoPLSQL AU ON A.ID_AUTO = AU. ID_AUTO;` **
+**JOIN AutoPLSQL AU ON A.ID_AUTO = AU. ID_AUTO;`**
 
 Esta consulta seleccionará todos los campos de la tabla **"AlquilerPLSQL"** y, para cada alquiler, incluirá el nombre del cliente (campo "NOMBRE_CLIENTE") de la tabla **"ClientePLSQL"** y la marca del automóvil (campo "MARCA") de la tabla **"AutoPLSQL"**.
 
