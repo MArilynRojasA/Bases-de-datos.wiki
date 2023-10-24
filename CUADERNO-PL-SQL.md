@@ -160,10 +160,27 @@ JOIN SucursalPLSQL S ON S.ID_SUCURSAL = R.ID_SUCURSAL;`
 
 ### **Actualizaciones y Eliminaciones:**
 * 26. Actualizar la dirección de un cliente específico.
+`UPDATE ClientePLSQL SET DIRECCION = 'AVENIDA PEPITO PEREZ' WHERE ID_CLIENTE = '625';
+--verificación
+SELECT *FROM ClientePLSQL WHERE ID_CLIENTE ='625';`
+
+El comando UPDATE actualiza la dirección de un cliente específico en la base de datos. En este caso, cambia la dirección del cliente con el ID 625 a 'AVENIDA PEPITO PEREZ'.
+
 * 27. Eliminar un auto de la tabla "Auto".
+`DELETE FROM AutoPLSQL WHERE ID_AUTO='10';`
+La consulta elimina el registro de la tabla "AutoPLSQL" en el que la columna "ID_AUTO" sea igual a '10'. Esta es una forma adecuada de eliminar un registro específico de la tabla.
+
 * 28. Marcar una reserva como completada actualizando la fecha de fin.
+`UPDATE AlquilerPLSQL SET FECHA_FIN = SYSDATE WHERE ID_RESERVA = '864';`
+
+Esta consulta seleccionará la columna "FECHA_FIN" de la tabla **"AlquilerPLSQL"** donde el "ID_RESERVA" es igual a '864'. Si la actualización se ha realizado con éxito, esta consulta mostrará la fecha y hora actuales en la columna **"FECHA_FIN"**, lo que indica que la reserva se ha marcado como completada.
+
 * 29. Eliminar todas las reservas realizadas por un cliente específico.
+`DELETE FROM ReservaPLSQL WHERE ID_CLIENTE ='780'`
+
+Después de ejecutar esta sentencia DELETE, todos los registros de reservas asociados al cliente con **ID '780'** se eliminarán de la tabla **"ReservaPLSQL"**.
+
 * 30. Actualizar el año de un auto en la tabla "Auto".
+`UPDATE AutoPLSQL SET ANO ='2030' WHERE ID_AUTO ='2';`
 
-
-
+El comando actualiza el año del auto con ID '2' en la tabla **"AutoPLSQL"** a **'2030'**. Después de ejecutar esta sentencia UPDATE, el año del auto con ID '2' se modificará a '2030'.
