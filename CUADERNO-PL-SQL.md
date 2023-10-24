@@ -16,6 +16,7 @@ Estas consultas recuperan y presentan de manera integral todos los registros con
 
 ### **Filtros y Ordenamiento:**
 A continuación, se realizan consultas de filtrado y ordenamiento para responder preguntas en específico como, por ejemplo:
+
 6. * Mostrar los clientes que se llaman "Juan".
 `SELECT *FROM ClientePLSQL WHERE NOMBRE LIKE '%Juan%';` 
 
