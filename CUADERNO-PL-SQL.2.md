@@ -22,42 +22,59 @@
  
 40. **`SELECT COUNT(*) FROM AlquilerPLSQL;`** : Esta consulta cuenta el número de registros en la tabla **"AlquilerPLSQL"**. Al ejecutar esta consulta, se obtiene como resultado el recuento total de registros en esa tabla.
 
-41. **`SELECT c.nombre FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central';`** : 
+_41. **`SELECT c.nombre FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central';`** : _
 
 42. **`SELECT a.marca, a.modelo FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27';`** :Esta consulta muestra la marca y el modelo de los autos alquilados por el cliente con "id_cliente" igual a '1' en la fecha de inicio '27-09-2023'. Pero existe un error en esta consulta ya que la fecha no se encuentra en el formato adecuado, deben ser '27-09-23' o escribirla de la siguiente forma: fecha_inicio = TO_DATE('2022-11-27', 'YYYY-MM-DD'). un ejemplo de como podemos emplear esta consulta correctamente `SELECT a.marca, a.modelo FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_cliente = '23' AND al.fecha_inicio = '27-11-22'`
 
-44. **`SELECT * FROM AlquilerPLSQL WHERE fecha_fin - fecha_inicio > 7;`** :Esta consulta selecciona todos los registros de la tabla **"AlquilerPLSQL"** en los cuales la diferencia entre la fecha de finalización (**"fecha_fin"**) y la fecha de inicio (**"fecha_inicio"**) es mayor que 7 días.
+43. **`SELECT * FROM AlquilerPLSQL WHERE fecha_fin - fecha_inicio > 7;`** :Esta consulta selecciona todos los registros de la tabla **"AlquilerPLSQL"** en los cuales la diferencia entre la fecha de finalización (**"fecha_fin"**) y la fecha de inicio (**"fecha_inicio"**) es mayor que 7 días.
 
-
-45. **`SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta está diseñada para encontrar al cliente que ha realizado la mayor cantidad de alquileres, pero existe un error y es que la cláusula **"LIMIT"** no se utiliza en Oracle para limitar la cantidad de filas devueltas. En Oracle, se puede utilizar la cláusula **"FETCH FIRST"** para lograr el mismo resultado. La consulta correcta es `SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c 
+44. **`SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta está diseñada para encontrar al cliente que ha realizado la mayor cantidad de alquileres, pero existe un error y es que la cláusula **"LIMIT"** no se utiliza en Oracle para limitar la cantidad de filas devueltas. En Oracle, se puede utilizar la cláusula **"FETCH FIRST"** para lograr el mismo resultado. La consulta correcta es `SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c 
 JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;` 
 
-46. **`SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta muestra la marca y el modelo del automóvil que ha sido alquilado con mayor frecuencia en la base de datos, junto con el número de veces que ha sido alquilado. igual que la consulta anterior el **"LINIT"** no es correcto en Oracle. 
+45. **`SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta muestra la marca y el modelo del automóvil que ha sido alquilado con mayor frecuencia en la base de datos, junto con el número de veces que ha sido alquilado. igual que la consulta anterior el **"LINIT"** no es correcto en Oracle. 
 
-47. **`SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1;`** :
+_46. **`SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1;`** :_
 
-48. **`SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`**
+47. **`SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta cuenta la cantidad de alquileres realizados en cada mes y muestra el mes en el que se ha realizado la mayor cantidad de alquileres, junto con el número de alquileres realizados en ese mes.
 
-49. **`SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`**
+48. **`SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** Se corrige esta consulta ya que **"DAYOFWEEK"**no es una función estándar en Oracle SQL. Es posible que esté diseñada para ejecutarse en un sistema de gestión de bases de datos diferente que admita esta función, como MySQL. consulta corregida: `SELECT EXTRACT(DAY FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL
+GROUP BY EXTRACT(DAY FROM fecha_inicio)
+ORDER BY numero_alquileres DESC
+FETCH FIRST 1 ROW ONLY;` 
 
-50. **`SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;`**
+Esta consulta utiliza la función EXTRACT para extraer el día del mes a partir de la fecha de inicio de los alquileres en la tabla **"AlquilerPLSQL."** Luego, la consulta cuenta la cantidad de alquileres realizados en cada día del mes y muestra el día del mes con la mayor cantidad de alquileres. 
 
-51. SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1;
+49. **`SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;`** :Esta consulta genera un error ya que la columna **"precio"** no es un identificador válido en la tabla **"AlquilerPLSQL"**. Esto se debe a que la tabla "AlquilerPLSQL" no contiene una columna llamada "precio".
 
+50. **`SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1;`** :Esta consulta genera un error ya que la columna **"precio"** no es un identificador válido en la tabla **"AlquilerPLSQL"**. Esto se debe a que la tabla "AlquilerPLSQL" no contiene una columna llamada "precio".
 
-52. SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%'; SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000; 
-53. SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; 
-54. SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente WHERE c.direccion LIKE '%Bogotá%'; 
-55. SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_reserva = 1; 
-56. SELECT * FROM AlquilerPLSQL WHERE id_cliente IN (1, 2, 3); SELECT * FROM AlquilerPLSQL WHERE id_auto IN (1, 2, 3); 
-57. SELECT * FROM AlquilerPLSQL WHERE id_sucursal IN (1, 2, 3); 
-58. SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_cliente IN (1, 2, 3); 
-59. SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_auto IN (1, 2, 3); 
-60. SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_sucursal IN (1, 2, 3); SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1; 
-61. SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1; 
-62. SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1; 
-63. SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; 
-64. SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; 
-65. SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1; 
-66. SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1; 
-67. SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%' AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';
+51. SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%'; SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000; 
+
+52. SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; 
+
+53. SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente WHERE c.direccion LIKE '%Bogotá%'; 
+
+54. SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_reserva = 1; 
+
+55. SELECT * FROM AlquilerPLSQL WHERE id_cliente IN (1, 2, 3); SELECT * FROM AlquilerPLSQL WHERE id_auto IN (1, 2, 3); 
+
+56. SELECT * FROM AlquilerPLSQL WHERE id_sucursal IN (1, 2, 3); 
+
+57. SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_cliente IN (1, 2, 3); 
+
+58. SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_auto IN (1, 2, 3); 
+
+59. SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_sucursal IN (1, 2, 3); SELECT c.nombre, COUNT(*) AS 
+numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1; 
+
+60. SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1; 
+
+61. SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1; 
+
+62. SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; 
+
+63. SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; 
+
+64. SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1; 
+65. SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1; 
+66. SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%' AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';
