@@ -1,10 +1,10 @@
 # **EJERCICIOS SEGUNDO CICLO (31-80):**
 
-31. **`SELECT * FROM ClientePLSQL;`** : Esta consulta es para seleccionar y mostrar todos los registros de la tabla ClientePLSQL con sus respectivas variables o detalles que se han creado en dicha tabla.
+* **`SELECT * FROM ClientePLSQL;`** : Esta consulta es para seleccionar y mostrar todos los registros de la tabla ClientePLSQL con sus respectivas variables o detalles que se han creado en dicha tabla.
 
-32. **`SELECT * FROM AutoPLSQL;`** : Esta consulta es para seleccionar y mostrar todos los registros de la tabla AutoPLSQL con sus respectivas variables o detalles que se han creado en dicha tabla.
+* **`SELECT * FROM AutoPLSQL;`** : Esta consulta es para seleccionar y mostrar todos los registros de la tabla AutoPLSQL con sus respectivas variables o detalles que se han creado en dicha tabla.
 
-33. **`SELECT * FROM AlquilerPLSQL;`** : Esta consulta es para seleccionar y mostrar todos los registros de la tabla AlquilerPLSQL con sus respectivas variables o detalles que se han creado en dicha tabla.
+* **`SELECT * FROM AlquilerPLSQL;`** : Esta consulta es para seleccionar y mostrar todos los registros de la tabla AlquilerPLSQL con sus respectivas variables o detalles que se han creado en dicha tabla.
 
 34. **`SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente;`** : Esta consulta utiliza las tablas **"ClientePLSQL"** y **"AlquilerPLSQL"** y establece una relación entre ellas a través de la columna **"id_cliente"**, permitiendo mostrar el nombre del cliente junto con la información del auto que han alquilado. Pero existe un error en esta consulta ya que la tabla **"AlquilerPLSQL"** no tiene la información del auto alquilado como la marca y el modelo, para que la consulta funcione se debe escribir de la siguiente forma: **`SELECT c.nombre, AU.marca, AU.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN AutoPLSQL AU ON AU.ID_AUTO = A.ID_AUTO;`**
 
