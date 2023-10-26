@@ -71,7 +71,7 @@ JOIN AutoPLSQL au ON au.ID_AUTO = A.ID_AUTO WHERE c.direccion LIKE '%Bogotá%';
 
 * **`SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta muestra la marca y el modelo del automóvil que ha sido alquilado con mayor frecuencia en la base de datos, junto con el número de veces que ha sido alquilado. igual que la consulta anterior el **"LINIT"** no es correcto en Oracle. 
 
-* SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1; 
+* **`SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1;`** 
 
 * **`SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta cuenta la cantidad de alquileres realizados en cada mes y muestra el mes en el que se ha realizado la mayor cantidad de alquileres, junto con el número de alquileres realizados en ese mes.
 
