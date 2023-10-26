@@ -36,10 +36,8 @@ _* **`SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN A
 
 * **`SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta cuenta la cantidad de alquileres realizados en cada mes y muestra el mes en el que se ha realizado la mayor cantidad de alquileres, junto con el número de alquileres realizados en ese mes.
 
-* **`SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** Se corrige esta consulta ya que **"DAYOFWEEK"**no es una función estándar en Oracle SQL. Es posible que esté diseñada para ejecutarse en un sistema de gestión de bases de datos diferente que admita esta función, como MySQL. consulta corregida: `SELECT EXTRACT(DAY FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL
-GROUP BY EXTRACT(DAY FROM fecha_inicio)
-ORDER BY numero_alquileres DESC
-FETCH FIRST 1 ROW ONLY;` 
+* **`SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** Se corrige esta consulta ya que **"DAYOFWEEK"**no es una función estándar en Oracle SQL. Es posible que esté diseñada para ejecutarse en un sistema de gestión de bases de datos diferente que admita esta función, como MySQL. consulta corregida: `SELECT EXTRACT(DAY FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAY FROM fecha_inicio)
+ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;` 
 
 Esta consulta utiliza la función EXTRACT para extraer el día del mes a partir de la fecha de inicio de los alquileres en la tabla **"AlquilerPLSQL."** Luego, la consulta cuenta la cantidad de alquileres realizados en cada día del mes y muestra el día del mes con la mayor cantidad de alquileres. 
 
@@ -47,39 +45,45 @@ Esta consulta utiliza la función EXTRACT para extraer el día del mes a partir 
 
 * **`SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1;`** :Esta consulta genera un error ya que la columna **"precio"** no es un identificador válido en la tabla **"AlquilerPLSQL"**. Esto se debe a que la tabla "AlquilerPLSQL" no contiene una columna llamada "precio".
 
-* SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%'; 
+* **`SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%';`** :En esta consulta SQL, utilizamos la cláusula LIKE para realizar un filtrado en la tabla 'ClientePLSQL'. El operador % en el patrón %Juan% es un comodín que representa cero, uno o varios caracteres. En este contexto, significa que estamos buscando registros en los que el campo 'NOMBRE' contiene la palabra 'Juan' en cualquier posición. Esto permite encontrar clientes cuyos nombres pueden tener otros caracteres antes o después de 'Juan', y aun así serán incluidos en el resultado. El resultado generado fue tabla con 3 registros encontrados que contiene el nombre Juan (Juan Wilson, Juan Baker y Juan Ortiz) con la información de todas las variables de la gtabla ClientePLSQL.
 
-* SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000; 
+* **`SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000; `** :Esta consulta genera error ya que en la tabla **AutoPLSQL** no existe una variable que se llame **precio**. 
 
-*  SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; 
+* **`SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; `** :Esta consulta genera error ya que se está utilizando una consulta SQL con una cadena de formato que no coincide con el formato real de la fecha, una forma de emplear esta consulta correctamente es de la siguiente forma: `SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '01-09-23' AND '30-09-23';`
 
-* SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente WHERE c.direccion LIKE '%Bogotá%'; 
+* **`SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente WHERE c.direccion LIKE '%Bogotá%';`** :Esta consulta generar error ya que estamos haciendo referencia a las variables **marca** y **modelo** de la tabla **AlquilerPLSQL**, pero estas variables no existen en esta tabla, pertenecen a la tabla de **AutosPLSQL**, para que la consulta funcione debemos relacionar la tabla que contiene estas dos variables, una forma de realizarlo es: `SELECT c.nombre, au.marca, au.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente 
+JOIN AutoPLSQL au ON au.ID_AUTO = A.ID_AUTO WHERE c.direccion LIKE '%Bogotá%';
+`
 
-* SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_reserva = 1; 
+* **`SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_reserva = 1;`** :Esta consulta selecciona la marca, modelo y año de los autos que están siendo alquilados en la reserva con un ID igual a 1. La consulta utiliza la operación JOIN para combinar las tablas "AutoPLSQL" y "AlquilerPLSQL" basándose en la columna "id_auto" que es la clave que relaciona ambas tablas.
 
-* SELECT * FROM AlquilerPLSQL WHERE id_cliente IN (1, 2, 3); 
+* **`SELECT * FROM AlquilerPLSQL WHERE id_cliente IN (1, 2, 3);`** :Esta consulta selecciona todos los registros de la tabla "AlquilerPLSQL" donde el valor en la columna "id_cliente" está contenido en el conjunto (1, 2, 3). Esto recuperará todos los registros de alquiler que están asociados a los clientes con ID 1, 2 o 3.
 
-* SELECT * FROM AlquilerPLSQL WHERE id_auto IN (1, 2, 3); 
+* **`SELECT * FROM AlquilerPLSQL WHERE id_auto IN (1, 2, 3);`** :Esta consulta selecciona todos los registros de la tabla "AlquilerPLSQL" donde el valor en la columna "id_auto" está contenido en el conjunto (1, 2, 3). Esto recuperará todos los registros de alquiler que están asociados a los autos con ID 1, 2 o 3.
 
-* SELECT * FROM AlquilerPLSQL WHERE id_sucursal IN (1, 2, 3); 
+* **`SELECT * FROM AlquilerPLSQL WHERE id_sucursal IN (1, 2, 3);`** :Esta consulta genera error ya que en la tabla "AlquilerPLSQL" no existe una variable que sea "id_sucursal".
 
-* SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_cliente IN (1, 2, 3); 
+* **`SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_cliente IN (1, 2, 3);`** Como se ha indicado anteriormente el formato de la fecha no es el correcto, pero si realizamos la consulta en el formato correcto que sería así: `SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '01-09-22' AND '01-09-23' AND id_cliente IN (1, 2, 3);` Esta consuta SQL, selecciona todos los registros de la tabla "AlquilerPLSQL" donde la columna "fecha_inicio" esté en el rango '01-09-23' al '30-09-23' y donde la columna "id_cliente" esté asociados al ID 1, 2 y 3.
 
-* SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_auto IN (1, 2, 3); 
+* **`SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_auto IN (1, 2, 3);`** :Como se ha indicado anteriormente el formato de la fecha no es el correcto, pero si realizamos la consulta en el formato correcto que sería así: `SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '01-09-23' AND '30-09-23' AND id_auto IN (1, 2, 3); ` Esta consuta SQL, selecciona todos los registros de la tabla "AlquilerPLSQL" donde la columna "fecha_inicio" esté en el rango '01-09-23' al '30-09-23' y donde la columna "id_auto" esté asociados a los autos con ID 1, 2 y 3.
 
-* SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_sucursal IN (1, 2, 3); 
+* **`SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_sucursal IN (1, 2, 3);`** :Esta consulta genera error ya que en la tabla "AlquilerPLSQL" no se encuentra una variable con el "id_sucursal". 
 
-* SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1; 
+* **`SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta está diseñada para encontrar al cliente que ha realizado la mayor cantidad de alquileres, pero existe un error y es que la cláusula **"LIMIT"** no se utiliza en Oracle para limitar la cantidad de filas devueltas. En Oracle, se puede utilizar la cláusula **"FETCH FIRST"** para lograr el mismo resultado. La consulta correcta es `SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;` 
 
-* SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1; 
+* **`SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta muestra la marca y el modelo del automóvil que ha sido alquilado con mayor frecuencia en la base de datos, junto con el número de veces que ha sido alquilado. igual que la consulta anterior el **"LINIT"** no es correcto en Oracle. 
 
 * SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1; 
 
-* SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; 
+* **`SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta cuenta la cantidad de alquileres realizados en cada mes y muestra el mes en el que se ha realizado la mayor cantidad de alquileres, junto con el número de alquileres realizados en ese mes.
 
-* SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; 
+* **`SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** :Se corrige esta consulta ya que **"DAYOFWEEK"**no es una función estándar en Oracle SQL. Es posible que esté diseñada para ejecutarse en un sistema de gestión de bases de datos diferente que admita esta función, como MySQL. consulta corregida: `SELECT EXTRACT(DAY FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAY FROM fecha_inicio)
+ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;`  
 
-* SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1; 
-* SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1; 
-* SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%' AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; 
-* SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';
+* **`SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;`** :Esta consulta genera un error ya que la columna **"precio"** no es un identificador válido en la tabla **"AlquilerPLSQL"**. Esto se debe a que la tabla "AlquilerPLSQL" no contiene una columna llamada "precio".
+ 
+* **`SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1;`** :Esta consulta genera un error ya que la columna **"precio"** no es un identificador válido en la tabla **"AlquilerPLSQL"**. Esto se debe a que la tabla "AlquilerPLSQL" no contiene una columna llamada "precio".
+
+* **`SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%' AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';`** :Esta consulta genera un error ya que la columna **"fecha_inicio"** no es un identificador válido en la tabla "ClientePLSQL ". Esto se debe a que la tabla "ClientePLSQL" no contiene una columna llamanda "fecha_inicio". 
+
+* **`SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';`** :Esta consulta genera un error ya que la columna **"precio"** no es un identificador válido en la tabla **"AutoPLSQL"**. Esto se debe a que la tabla "AutoPLSQL" no contiene una columna llamada "precio".
