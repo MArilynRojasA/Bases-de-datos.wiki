@@ -37,9 +37,7 @@ _* **`SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN A
 * **`SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta cuenta la cantidad de alquileres realizados en cada mes y muestra el mes en el que se ha realizado la mayor cantidad de alquileres, junto con el número de alquileres realizados en ese mes.
 
 * **`SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** Se corrige esta consulta ya que **"DAYOFWEEK"**no es una función estándar en Oracle SQL. Es posible que esté diseñada para ejecutarse en un sistema de gestión de bases de datos diferente que admita esta función, como MySQL. consulta corregida: `SELECT EXTRACT(DAY FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAY FROM fecha_inicio)
-ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;` 
-
-Esta consulta utiliza la función EXTRACT para extraer el día del mes a partir de la fecha de inicio de los alquileres en la tabla **"AlquilerPLSQL."** Luego, la consulta cuenta la cantidad de alquileres realizados en cada día del mes y muestra el día del mes con la mayor cantidad de alquileres. 
+ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;` Esta consulta utiliza la función EXTRACT para extraer el día del mes a partir de la fecha de inicio de los alquileres en la tabla **"AlquilerPLSQL."** Luego, la consulta cuenta la cantidad de alquileres realizados en cada día del mes y muestra el día del mes con la mayor cantidad de alquileres. 
 
 * **`SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;`** :Esta consulta genera un error ya que la columna **"precio"** no es un identificador válido en la tabla **"AlquilerPLSQL"**. Esto se debe a que la tabla "AlquilerPLSQL" no contiene una columna llamada "precio".
 
@@ -78,7 +76,7 @@ JOIN AutoPLSQL au ON au.ID_AUTO = A.ID_AUTO WHERE c.direccion LIKE '%Bogotá%';
 * **`SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** :Esta consulta cuenta la cantidad de alquileres realizados en cada mes y muestra el mes en el que se ha realizado la mayor cantidad de alquileres, junto con el número de alquileres realizados en ese mes.
 
 * **`SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`** :Se corrige esta consulta ya que **"DAYOFWEEK"**no es una función estándar en Oracle SQL. Es posible que esté diseñada para ejecutarse en un sistema de gestión de bases de datos diferente que admita esta función, como MySQL. consulta corregida: `SELECT EXTRACT(DAY FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAY FROM fecha_inicio)
-ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;`  
+ORDER BY numero_alquileres DESC FETCH FIRST 1 ROW ONLY;` Esta consulta utiliza la función EXTRACT para extraer el día del mes a partir de la fecha de inicio de los alquileres en la tabla **"AlquilerPLSQL."** Luego, la consulta cuenta la cantidad de alquileres realizados en cada día del mes y muestra el día del mes con la mayor cantidad de alquileres.  
 
 * **`SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;`** :Esta consulta genera un error ya que la columna **"precio"** no es un identificador válido en la tabla **"AlquilerPLSQL"**. Esto se debe a que la tabla "AlquilerPLSQL" no contiene una columna llamada "precio".
  
