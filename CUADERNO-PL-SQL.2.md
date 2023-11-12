@@ -20,9 +20,10 @@
     -1. `SELECT * FROM AlquilerPLSQL WHERE fecha_inicio = '27-09-23'`
     -2. `SELECT * FROM AlquilerPLSQL WHERE fecha_inicio = TO_DATE('2023-09-27', 'YYYY-MM-DD');`
  
-* **`SELECT COUNT(*) FROM AlquilerPLSQL;`** : Esta consulta cuenta el número de registros en la tabla **"AlquilerPLSQL"**. Al ejecutar esta consulta, se obtiene como resultado el recuento total de registros en esa tabla.
+* **`SELECT COUNT(*) FROM AlquilerPLSQL;`** :Esta consulta cuenta el número de registros en la tabla **"AlquilerPLSQL"**. Al ejecutar esta consulta, se obtiene como resultado el recuento total de registros en esa tabla. 
 
-_* **`SELECT c.nombre FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central';`** : _
+* **`SELECT c.nombre FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central';`** :Esta consulta busca identificar los nombres de los clientes que han alquilado autos en la "Sucursal Central". Para debemos realizar un **JOIN** más a la consulta anteriormente indicada ya que no existe la union entre el id_sucursal con el id_alquiler para lograrlo, se establecen conexiones entre las tablas de clientes, alquileres, reservas y sucursales, y se filtran los resultados para incluir solo aquellos relacionados con la "Sucursal Central" - forma correcta de la consulta: **`SELECT c.nombre FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN ReservaPLSQL R ON A.ID_RESERVA = R.ID_RESERVA JOIN SucursalPLSQL s ON R.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central'**.
+`.  
 
 * **`SELECT a.marca, a.modelo FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27';`** :Esta consulta muestra la marca y el modelo de los autos alquilados por el cliente con "id_cliente" igual a '1' en la fecha de inicio '27-09-2023'. Pero existe un error en esta consulta ya que la fecha no se encuentra en el formato adecuado, deben ser '27-09-23' o escribirla de la siguiente forma: fecha_inicio = TO_DATE('2022-11-27', 'YYYY-MM-DD'). un ejemplo de como podemos emplear esta consulta correctamente `SELECT a.marca, a.modelo FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_cliente = '23' AND al.fecha_inicio = '27-11-22'`
 
