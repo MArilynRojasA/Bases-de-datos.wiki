@@ -153,20 +153,23 @@ Esta consulta mostrará los clientes que han alquilado el mismo automóvil en m�
     **GROUP BY ID_CLIENTE, ID_AUTO**
     **HAVING COUNT(*) > 1);`**
 
-_24. * Mostrar los clientes que han realizado alquileres en la misma ciudad en la que viven._
-**`SELECT DISTINCT C.* FROM ClientePLSQL C**
-**JOIN AlquilerPLSQL A ON C.ID_CLIENTE = A.ID_CLIENTE**
-**JOIN ReservaPLSQL R ON A.ID_RESERVA = R.ID_RESERVA**
-**JOIN SucursalPLSQL S ON S.ID_SUCURSAL =R.ID_SUCURSAL**
-**WHERE S.CIUDAD = R.CIUDAD;`**
----NO PUDE
+24. * Mostrar los clientes que han realizado alquileres en la misma ciudad en la que viven.
+**`SELECT C.ID_CLIENTE, C.NOMBRE, C.CIUDAD_RESIDENCIA, A.CIUDAD AS CIUDAD_ALQUILA**
+** FROM (SELECT C.ID_CLIENTE, C.NOMBRE, SUBSTR(C.DIRECCION, 1, INSTR(C.DIRECCION, ',')-1) AS CIUDAD_RESIDENCIA FROM CLIENTEPLSQL C) C** 
+**INNER JOIN AlquilerPLSQL AL ON C.ID_CLIENTE = AL.ID_CLIENTE**
+**INNER JOIN ReservaPLSQL R ON AL.ID_RESERVA = R.ID_RESERVA**
+**INNER JOIN SucursalPLSQL AL ON R.ID_SUCURSAL = S.ID_SUCURSAL**
+**WHERE C.CIUDAD_RESIDENCIA = A.CIUDAD;`**
 
-_25. * Encontrar los autos que han sido alquilados en la misma sucursal donde se realizó una reserva._
-**`SELECT DISTINCT AU.*, S.NOMBRE FROM AutoPLSQL AU**
-**JOIN AlquilerPLSQL A ON A.ID_AUTO = AU.ID_AUTO**
-**JOIN ReservaPLSQL R ON R.ID_RESERVA = A.ID_RESERVA**
-**JOIN SucursalPLSQL S ON S.ID_SUCURSAL = R.ID_SUCURSAL;`**
-**--PREGUNTAR AL PROFE **
+se utiliza una subconsulta para calcular la ciudad de residencia de los clientes y luego se compara con la ciudad de la sucursal en la cláusula WHERE. La subconsulta extrae la ciudad de residencia de la dirección del cliente utilizando SUBSTR y INSTR. El resultado se almacena en una columna calculada llamada ciudad_residencia. Luego, la consulta principal se une con esta subconsulta y realiza la comparación en la cláusula WHERE.
+
+25. * Encontrar los autos que han sido alquilados en la misma sucursal donde se realizó una reserva._
+**`SELECT DISTINCT AU.MARCA, AU.MODELO FROM AutoPLSQL AU**
+**INNER JOIN AlquilerPLSQL AL ON AU.ID_AUTO = AL.ID_AUTO**
+**INNER JOIN ReservaPLSQL R ON AL.ID_RESERVA = R.ID_RESERVA**
+**WHERE AU.ID_AUTO IN (SELECT ID_AUTO FROM AlquilerPLSQL WHERE ID_SUCURSAL = R.ID_SUCURSAL);`**
+
+Utiliza las tablas AutoPLSQL, AlquilerPLSQL y ReservaPLSQL. Se seleccionan los modelos de autos distintos (sin duplicados) que cumplen con esta condición. La consulta se basa en las relaciones entre las tablas, donde se relacionan los autos alquilados con las reservas y, finalmente, se filtran aquellos autos que se alquilaron en la misma sucursal de la reserva.
 
 ### **Actualizaciones y Eliminaciones:**
 26. * Actualizar la dirección de un cliente específico.
