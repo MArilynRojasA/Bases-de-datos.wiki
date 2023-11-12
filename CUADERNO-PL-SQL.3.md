@@ -1,1 +1,4 @@
-XXXXXXXXXXXXXX
+# **EJERCICIOS TERCER CICLO (81-90):**
+
+* **`CREATE VIEW vista_clientes_alquilados_sucursal AS SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central';`** : La vista llamada **vista_clientes_alquilados_sucursal**, está diseñada para mostrar los nombres de los clientes que han alquilado autos en la "Sucursal Central," junto con la marca y el modelo de los autos alquilados. Pero, de la forma que esta escrita no es correcto ya que nos falta realizar la unión con la tabla **Autos** quien es la que cuenta con la información de Marca y Modelo. la forma correcta de realizar la consulta es: `CREATE VIEW vista_clientes_alquilados_sucursal AS SELECT C.NOMBRE, A.MARCA, A.MODELO FROM ClientePLSQL c JOIN ReservaPLSQL R ON C.ID_CLIENTE = R.ID_CLIENTE JOIN SucursalPLSQL S ON R.ID_SUCURSAL = S.ID_SUCURSAL JOIN AlquilerPLSQL AL ON AL.ID_RESERVA = AL.ID_RESERVA JOIN AutoPLSQL A ON AL.ID_AUTO = A.ID_AUTO
+WHERE s.nombre = 'Sucursal Central';`
