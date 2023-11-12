@@ -36,6 +36,14 @@ Esta vista genera un error se debe a un problema con la función EXTRACT y DAYOF
 ` La vista llamada **vista_dias_semana_mas_alquileres**, tiene como objetivo mostrar los días de la semana junto con el número de alquileres que han tenido lugar en cada día. La vista utiliza la función TO_CHAR para extraer el número del día de la semana a partir de la fecha de inicio de cada alquiler y lo convierte en un número. Luego, cuenta la cantidad de alquileres que han tenido lugar en cada día de la semana utilizando la función COUNT(*).
 Los resultados se agrupan por el número del día de la semana (usando GROUP BY TO_NUMBER(TO_CHAR(fecha_inicio, 'D'))) para mostrar la cantidad de alquileres por día de la semana. Finalmente, los resultados se ordenan en orden descendente según el número de alquileres (ORDER BY numero_alquileres DESC).
 
+* **`CREATE VIEW vista_alquileres_mas_caros AS SELECT * FROM AlquilerPLSQL ORDER BY precio DESC; `** :
+
+La vista llamada **vista_alquileres_mas_caros** está diseñada para mostrar todos los registros de la tabla AlquilerPLSQL, ordenados en orden descendente según una columna que representa el precio de los alquileres. Sin embargo, si la tabla AlquilerPLSQL no contiene una columna de precio, esta vista no realizará ninguna acción y generará un error, ya que no se puede ordenar por una columna que no existe en la tabla.
+
+* **`CREATE VIEW vista_alquileres_mas_baratos AS SELECT * FROM AlquilerPLSQL ORDER BY precio ASC;`** :
+
+La vista llamada **vista_alquileres_mas_baratos** está diseñada para mostrar todos los registros de la tabla AlquilerPLSQL, ordenados en orden ascendente según una columna que representa el precio de los alquileres. Sin embargo, si la tabla AlquilerPLSQL no contiene una columna de precio, esta vista no realizará ninguna acción y generará un error, ya que no se puede ordenar por una columna que no existe en la tabla.
+
 
 
 
